@@ -11,7 +11,7 @@ Stack is a commonly used data structure, and many interview questions focus on u
 5. **Check for balanced parentheses in an expression**.
 6. **Evaluate a postfix expression**.
 7. **Convert an infix expression to a postfix expression**.
-8. **Sort a stack using recursion**.
+8. **Sort a stack using recursion**. https://www.geeksforgeeks.org/problems/sort-a-stack/1?utm_source=youtube&utm_medium=collab_striver_ytdescription&utm_campaign=sort-a-stack
 9. **Reverse a stack using recursion**.
 10. **Design a stack that supports getMax() in O(1) time and O(1) extra space**.
 11. **Implement a stack that supports push, pop, and middle element removal in O(1) time**.
