@@ -232,4 +232,150 @@ int main() {
 ### Summary:
 These additional stack interview questions cover a range of topics, including implementing stacks using other data structures, handling complex stack operations, and solving real-world problems using stacks. Practicing these questions will help you strengthen your understanding of stack operations and be well-prepared for stack-related interview scenarios.
 
-If you have any further questions or need detailed explanations for specific problems, feel free to ask!
+
+Absolutely! Let's dive deeper into the logic and implementation of sorting a stack using recursion in C++. We'll go step by step to understand how the recursive sorting and insertion process works.
+
+### Problem Statement
+We need to sort a stack such that the smallest elements are at the top and the largest elements are at the bottom. We'll use a recursive approach to achieve this without using any additional data structures.
+
+### Approach
+1. **Recursive Sort**: We'll recursively remove the top element of the stack, sort the remaining stack, and then insert the removed element back into the sorted stack.
+2. **Sorted Insert**: We'll create a helper function to insert an element into a sorted stack at the correct position.
+
+### Detailed Steps
+
+#### Step 1: Base Case
+In both the `sortStack` and `sortedInsert` functions, the base case is when the stack is empty. If the stack is empty, there's nothing to sort or insert, so we simply return.
+
+#### Step 2: Removing the Top Element
+In the `sortStack` function, we remove the top element of the stack and store it in a variable. This reduces the size of the stack by one element.
+
+#### Step 3: Recursively Sort the Remaining Stack
+We recursively call the `sortStack` function to sort the remaining stack. This process continues until the stack is empty (base case).
+
+#### Step 4: Insert the Removed Element Back into the Sorted Stack
+Once the remaining stack is sorted, we need to insert the removed element back into its correct position. This is done using the `sortedInsert` function.
+
+### Example Stack
+Let's take an example stack with the elements: `{3, 5, 1, 4, 2}`
+
+**Original Stack**:
+```
+Top -> 2 4 1 5 3
+```
+
+### Implementation in C++
+
+Here's the complete implementation with detailed explanations:
+
+```cpp
+#include <iostream>
+#include <stack>
+
+// Function to insert an element in a sorted way
+void sortedInsert(std::stack<int>& s, int element) {
+    // Base case: If the stack is empty or the top element is smaller or equal to the new element
+    if (s.empty() || s.top() <= element) {
+        s.push(element);
+        return;
+    }
+
+    // Remove the top element
+    int topElement = s.top();
+    s.pop();
+
+    // Recursively call to insert the element in the sorted stack
+    sortedInsert(s, element);
+
+    // Push the removed element back onto the stack
+    s.push(topElement);
+}
+
+// Function to sort the stack using recursion
+void sortStack(std::stack<int>& s) {
+    // Base case: If the stack is empty
+    if (s.empty()) {
+        return;
+    }
+
+    // Remove the top element
+    int topElement = s.top();
+    s.pop();
+
+    // Recursively sort the remaining stack
+    sortStack(s);
+
+    // Insert the removed element back into the sorted stack
+    sortedInsert(s, topElement);
+}
+
+// Function to print the elements of the stack
+void printStack(std::stack<int> s) {
+    while (!s.empty()) {
+        std::cout << s.top() << " ";
+        s.pop();
+    }
+    std::cout << std::endl;
+}
+
+int main() {
+    std::stack<int> s;
+    s.push(3);
+    s.push(5);
+    s.push(1);
+    s.push(4);
+    s.push(2);
+
+    std::cout << "Original stack: ";
+    printStack(s);
+
+    // Sort the stack
+    sortStack(s);
+
+    std::cout << "Sorted stack: ";
+    printStack(s);
+
+    return 0;
+}
+```
+
+### Detailed Explanation
+
+1. **sortedInsert Function**:
+   - **Base Case**: If the stack is empty or the top element is smaller or equal to the new element, we insert the element onto the stack.
+   - **Recursive Case**: If the top element is greater than the new element, we remove the top element and recursively call `sortedInsert` to insert the new element. After the recursive call, we push the removed element back onto the stack.
+
+2. **sortStack Function**:
+   - **Base Case**: If the stack is empty, we return.
+   - **Recursive Case**: We remove the top element and recursively call `sortStack` to sort the remaining stack. After the recursive call, we use `sortedInsert` to insert the removed element back into the sorted stack.
+
+3. **printStack Function**:
+   - This function prints the elements of the stack from top to bottom. It makes a copy of the stack to avoid modifying the original stack while printing.
+
+### Visualization of Sorting Process
+
+**Initial Stack**:
+```
+Top -> 2 4 1 5 3
+```
+
+**Step-by-Step Sorting**:
+1. Remove `2`, sort `{4, 1, 5, 3}`.
+2. Remove `4`, sort `{1, 5, 3}`.
+3. Remove `1`, sort `{5, 3}`.
+4. Remove `5`, sort `{3}`.
+5. Remove `3`, stack is now empty.
+6. Insert `3` (base case), stack becomes `{3}`.
+7. Insert `5` into `{3}`, stack becomes `{5, 3}`.
+8. Insert `1` into `{5, 3}`, stack becomes `{5, 3, 1}`.
+9. Insert `4` into `{5, 3, 1}`, stack becomes `{5, 4, 3, 1}`.
+10. Insert `2` into `{5, 4, 3, 1}`, stack becomes `{5, 4, 3, 2, 1}`.
+
+**Final Sorted Stack**:
+```
+Top -> 1 2 3 4 5
+```
+
+This approach effectively sorts the stack using recursion by breaking down the problem into smaller subproblems and building the sorted stack from the base case up.
+
+If you have any further questions or need more details, feel free to ask!
