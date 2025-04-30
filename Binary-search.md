@@ -1,6 +1,27 @@
 ## Inorder traversal:
 ## preorder traversal
 ## post-order traversal:
+`class Solution {
+    public: void traverse(Node * node, vector < int > & ans)
+    {
+        if (node == NULL)
+            return;
+        // ans.push_back(node->data); 
+        traverse(node -> left, ans);
+
+        traverse(node -> right, ans);
+        ans.push_back(node -> data);
+    }
+    // Function to return a list containing the postorder traversal of the tree.
+    vector < int > postOrder(Node * root) {
+        // Your code here
+        vector < int > ans;
+        traverse(root, ans);
+        return ans;
+
+    }
+};`
+
 The time complexity of this code is **O(n)**, where **n** is the number of nodes in the binary tree.
 
 ### Breakdown:
