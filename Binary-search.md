@@ -1,6 +1,6 @@
-INorder traversal
-preorder traversal
-post-order traversal:
+INorder traversal:# 
+preorder traversal# 
+post-order traversal:# 
 The time complexity of this code is **O(n)**, where **n** is the number of nodes in the binary tree.
 
 ### Breakdown:
