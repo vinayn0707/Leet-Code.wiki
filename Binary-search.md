@@ -6,9 +6,8 @@
     {
         if (node == NULL)
             return;
-        // ans.push_back(node->data); 
+        
         traverse(node -> left, ans);
-
         traverse(node -> right, ans);
         ans.push_back(node -> data);
     }
